@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Kate & Drew | دعوة زفاف رقمية فاخرة</title>
+    <!-- Google Fonts: Cormorant + Montserrat + Playfair Display -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome 6 -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        background: #0c0b0a;
+        background-image: radial-gradient(
+          circle at 25% 40%,
+          rgba(212, 175, 55, 0.05) 0%,
+          #0a0705 100%
+        );
+        min-height: 100vh;
+        overflow-x: hidden;
+        color: #ece5dc;
+      }
+
+      /* قناع انتقالي عند فتح الظرف */
+      .envelope-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #0f0e0c;
+        backdrop-filter: blur(0px);
+        z-index: 2000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .envelope-overlay.hide {
+        opacity: 0;
+        visibility: hidden;
+        backdrop-filter: blur(20px);
+        pointer-events: none;
+      }
+
+      .envelope {
+        text-align: center;
+        transform: translateY(0);
+        transition: transform 0.3s ease-out;
+        animation: floatEnvelope 2.5s infinite ease-in-out;
+      }
+
+      @keyframes floatEnvelope {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-18px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+
+      .envelope-icon {
+        font-size: 10rem;
+        color: #d4af37;
+        filter: drop-shadow(0 20px 25px rgba(0, 0, 0, 0.5));
+        transition: 0.2s;
+      }
+
+      .envelope h2 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2.2rem;
+        letter-spacing: 3px;
+        margin-top: 2rem;
+        font-weight: 300;
+        color: #e9d9b4;
+        text-transform: uppercase;
+      }
+
+      .envelope p {
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+        color: #b9a579;
+        margin-top: 1rem;
+      }
+
+      .envelope-overlay:hover .envelope-icon {
+        transform: scale(1.02);
+        text-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
+      }
+
+      /* المحتوى الرئيسي للدعوة - يظهر بعد فتح الظرف */
+      .invitation-content {
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 1.2s ease 0.2s,
+          visibility 0s linear 1.4s;
+      }
+
+      .invitation-content.visible {
+        opacity: 1;
+        visibility: visible;
+        transition:
+          opacity 1.2s ease 0.2s,
+          visibility 0s linear 0s;
+      }
+
+      /* تنسيق الدعوة الفاخرة */
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 32px;
+      }
+
+      /* الهيرو */
+      .hero-wedding {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+        background: linear-gradient(145deg, #191613 0%, #0d0b08 100%);
+        border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      }
+
+      .hero-content {
+        max-width: 900px;
+        backdrop-filter: blur(2px);
+      }
+
+      .gold-sub {
+        color: #d4af37;
+        font-size: 0.9rem;
+        letter-spacing: 6px;
+        text-transform: uppercase;
+        font-weight: 400;
+        margin-bottom: 1.5rem;
+      }
+
+      .hero-names {
+        font-family: "Playfair Display", serif;
+        font-size: 5.5rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        background: linear-gradient(135deg, #f9e7b3, #d4af37, #b88d2c);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 1rem;
+      }
+
+      .hero-date {
+        font-size: 1.4rem;
+        font-weight: 300;
+        margin: 1.8rem 0;
+        color: #e0cfae;
+      }
+
+      .hero-location {
+        font-size: 1rem;
+        font-weight: 300;
+        color: #bdaa83;
+      }
+
+      /* الأقسام الداخلية */
+      section {
+        padding: 80px 0;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      }
+
+      .section-title {
+        text-align: center;
+        font-family: "Playfair Display", serif;
+        font-size: 2.8rem;
+        font-weight: 500;
+        margin-bottom: 3rem;
+        color: #ecdcaa;
+        letter-spacing: 1px;
+      }
+
+      .story-grid {
+        display: flex;
+        gap: 50px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .story-text {
+        flex: 1;
+        font-weight: 300;
+        line-height: 1.7;
+        color: #cfc5aa;
+      }
+
+      .story-text p {
+        margin-bottom: 1.2rem;
+      }
+
+      .story-img {
+        flex: 1;
+        height: 380px;
+        background: linear-gradient(145deg, #2c251c, #1d1812);
+        border-radius: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 5rem;
+        color: #d4af37;
+        box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.5);
+        background-image: url("https://placehold.co/700x500/1e1912/d4af37?text=Kate+&+Drew");
+        background-size: cover;
+        background-position: center;
+      }
+
+      .party-flex {
+        display: flex;
+        justify-content: center;
+        gap: 50px;
+        flex-wrap: wrap;
+      }
+
+      .party-card {
+        text-align: center;
+        width: 220px;
+        background: rgba(255, 255, 245, 0.03);
+        backdrop-filter: blur(8px);
+        padding: 28px 12px;
+        border-radius: 48px;
+        transition: all 0.4s;
+      }
+
+      .party-card:hover {
+        transform: translateY(-10px);
+        background: rgba(212, 175, 55, 0.08);
+        border: 1px solid rgba(212, 175, 55, 0.3);
+      }
+
+      .party-icon {
+        font-size: 3rem;
+        color: #d4af37;
+        margin-bottom: 20px;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 28px;
+      }
+
+      .gallery-item {
+        background: #231f1a;
+        border-radius: 28px;
+        height: 280px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        color: #d4af37;
+        transition: 0.35s;
+        cursor: default;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .gallery-item:hover {
+        transform: scale(1.02);
+        box-shadow: 0 20px 30px -8px black;
+      }
+
+      /* قسم الموقع الفاخر (Location) */
+      .location-section {
+        padding: 60px 0;
+      }
+      .location-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 40px;
+        align-items: stretch;
+        background: rgba(25, 20, 15, 0.5);
+        backdrop-filter: blur(4px);
+        border-radius: 48px;
+        padding: 30px;
+        border: 1px solid rgba(212, 175, 55, 0.2);
+      }
+      .location-info {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .location-details {
+        text-align: center;
+        padding: 20px;
+      }
+      .location-details i {
+        font-size: 2.5rem;
+        color: #d4af37;
+        margin-bottom: 15px;
+      }
+      .location-details h3 {
+        font-size: 1.8rem;
+        font-family: "Playfair Display", serif;
+        color: #ecdcaa;
+        margin-bottom: 10px;
+      }
+      .location-details p {
+        color: #cfc5aa;
+        margin: 5px 0;
+        line-height: 1.5;
+      }
+      .location-divider {
+        width: 60px;
+        height: 2px;
+        background: #d4af37;
+        margin: 20px auto;
+        opacity: 0.5;
+      }
+      .location-directions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin: 12px 0;
+        font-size: 0.9rem;
+        color: #bdaa83;
+      }
+      .location-directions i {
+        font-size: 1rem;
+        margin-bottom: 0;
+      }
+      .btn-direction {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 12px 28px;
+        background: rgba(212, 175, 55, 0.15);
+        border: 1px solid #d4af37;
+        border-radius: 50px;
+        color: #d4af37;
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+      .btn-direction:hover {
+        background: #d4af37;
+        color: #0c0b0a;
+      }
+      .location-map {
+        min-height: 320px;
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      }
+      @media (max-width: 900px) {
+        .location-grid {
+          grid-template-columns: 1fr;
+        }
+        .location-map {
+          min-height: 280px;
+        }
+      }
+
+      /* العداد التنازلي */
+      .countdown-section {
+        background: linear-gradient(135deg, #1f1b15, #13100c);
+        border-radius: 56px;
+        padding: 50px 20px;
+        text-align: center;
+        margin: 60px 0;
+      }
+
+      .countdown-timer {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+        margin-top: 35px;
+      }
+
+      .time-box {
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(12px);
+        padding: 20px 30px;
+        border-radius: 28px;
+        min-width: 110px;
+        border: 1px solid rgba(212, 175, 55, 0.3);
+      }
+
+      .time-number {
+        font-size: 3.2rem;
+        font-weight: 700;
+        font-family: "Playfair Display", serif;
+        color: #d4af37;
+      }
+
+      .time-label {
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-top: 8px;
+        color: #b8a87c;
+      }
+
+      .event-details-card {
+        background: rgba(25, 20, 15, 0.7);
+        border-radius: 64px;
+        padding: 48px 32px;
+        text-align: center;
+        backdrop-filter: blur(10px);
+        margin-bottom: 60px;
+      }
+
+      .details-flex {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+        margin: 30px 0;
+      }
+
+      .detail-item i {
+        font-size: 2rem;
+        color: #d4af37;
+        margin-bottom: 15px;
+      }
+
+      footer {
+        text-align: center;
+        padding: 40px 20px;
+        font-size: 0.8rem;
+        color: #8f8468;
+        border-top: 1px solid rgba(212, 175, 55, 0.2);
+      }
+
+      /* تأثيرات الظهور */
+      .fade-up {
+        opacity: 0;
+        transform: translateY(45px);
+        transition: all 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      }
+
+      .fade-up.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 760px) {
+        .hero-names {
+          font-size: 3rem;
+        }
+        .section-title {
+          font-size: 2rem;
+        }
+        .time-box {
+          padding: 12px 18px;
+          min-width: 70px;
+        }
+        .time-number {
+          font-size: 2rem;
+        }
+        .envelope-icon {
+          font-size: 6rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- الظرف الأولي - عند الضغط يختفي وتظهر الدعوة -->
+    <div class="envelope-overlay" id="envelopeOverlay">
+      <div class="envelope">
+        <i class="fas fa-envelope-open-text envelope-icon"></i>
+        <h2>You are cordially invited</h2>
+        <p>اضغط لفتح الدعوة</p>
+      </div>
+    </div>
+
+    <!-- المحتوى الرئيسي للدعوة (يظهر بعد الضغط) -->
+    <div class="invitation-content" id="invitationContent">
+      <!-- الهيدر الرئيسي -->
+      <div class="hero-wedding">
+        <div class="container hero-content">
+          <div class="gold-sub">Save The Date</div>
+          <h1 class="hero-names">
+            Kate <span style="font-weight: 300">&</span> Drew
+          </h1>
+          <div class="hero-date">20 August 2025 · 9:00 AM</div>
+          <div class="hero-location">
+            <i class="fas fa-map-marker-alt" style="margin-left: 8px"></i>
+            Seaside Hotel, New York · Grand Ballroom
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <!-- قسم القصة -->
+        <section class="fade-up">
+          <div class="story-grid">
+            <div class="story-text">
+              <h2
+                class="section-title"
+                style="text-align: right; margin-bottom: 20px"
+              >
+                Our Story
+              </h2>
+              <p>
+                From the moment our eyes met under the golden hour, we knew we
+                were writing a timeless tale. Through laughter, adventures, and
+                quiet mornings, our love grew like a wild garden — organic,
+                fierce, and beautiful.
+              </p>
+              <p>
+                Now, we invite you to witness the beginning of our greatest
+                chapter. Join us as we exchange vows and celebrate a love that
+                was always meant to be.
+              </p>
+              <p style="margin-top: 20px; font-style: italic">
+                “Where there is love, there is life.”
+              </p>
+            </div>
+            <div class="story-img">
+              <!-- صورة رمزية -->
+              <i class="fas fa-camera"></i>
+            </div>
+          </div>
+        </section>
+
+        <!-- Wedding Party -->
+        <section class="fade-up">
+          <h2 class="section-title">Wedding Party</h2>
+          <div class="party-flex">
+            <div class="party-card">
+              <div class="party-icon"><i class="fas fa-user-friends"></i></div>
+              <h3>Emma Watson</h3>
+              <p>Maid of Honor</p>
+            </div>
+            <div class="party-card">
+              <div class="party-icon"><i class="fas fa-user-tie"></i></div>
+              <h3>James Carter</h3>
+              <p>Best Man</p>
+            </div>
+            <div class="party-card">
+              <div class="party-icon"><i class="fas fa-feather-alt"></i></div>
+              <h3>Sophia & Liam</h3>
+              <p>Flower & Ring</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- معرض صور العرسان -->
+        <section class="fade-up">
+          <h2 class="section-title">Moments Gallery</h2>
+          <div class="gallery-grid">
+            <div
+              class="gallery-item"
+              style="
+                background-image: url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&h=700&fit=crop');
+                background-size: cover;
+                background-position: center;
+              "
+            ></div>
+            <div
+              class="gallery-item"
+              style="
+                background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?w=600&h=700&fit=crop');
+                background-size: cover;
+                background-position: center;
+              "
+            ></div>
+            <div
+              class="gallery-item"
+              style="
+                background-image: url('https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&h=700&fit=crop');
+                background-size: cover;
+                background-position: center;
+              "
+            ></div>
+            <div
+              class="gallery-item"
+              style="
+                background-image: url('https://images.unsplash.com/photo-1583939003579-730e391fd45e?w=600&h=700&fit=crop');
+                background-size: cover;
+                background-position: center;
+              "
+            ></div>
+          </div>
+        </section>
+
+        <!-- قسم الموقع (Location) - جديد -->
+        <section class="fade-up location-section">
+          <h2 class="section-title">The Venue</h2>
+          <div class="location-grid">
+            <div class="location-info">
+              <div class="location-details">
+                <i class="fas fa-map-pin"></i>
+                <h3>Seaside Hotel</h3>
+                <p>Grand Ballroom, 5th Floor</p>
+                <p>450 Ocean Drive, New York, NY 10001</p>
+                <div class="location-divider"></div>
+                <div class="location-directions">
+                  <i class="fas fa-car"></i>
+                  <span>Free valet parking available</span>
+                </div>
+                <div class="location-directions">
+                  <i class="fas fa-subway"></i>
+                  <span>Subway: 2,3,4,5 to Fulton St</span>
+                </div>
+                <a
+                  href="https://maps.google.com/?q=Seaside+Hotel+New+York"
+                  target="_blank"
+                  class="btn-direction"
+                >
+                  <i class="fas fa-location-arrow"></i> Get Directions
+                </a>
+              </div>
+            </div>
+            <div class="location-map">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.2219901290355!2d-74.00601548459398!3d40.71277637933041!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a316bb5fef5%3A0xf56d1d0f6d2f3c3b!2sCentral%20Park!5e0!3m2!1sen!2sus!4v1610000000000!5m2!1sen!2sus"
+                width="100%"
+                height="100%"
+                style="border: 0; border-radius: 28px"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              >
+              </iframe>
+            </div>
+          </div>
+        </section>
+
+        <!-- Countdown + تفاصيل الحدث -->
+        <div class="countdown-section fade-up">
+          <h2 class="section-title" style="margin-bottom: 0.5rem">
+            Counting the Moments
+          </h2>
+          <div class="countdown-timer" id="countdown">
+            <div class="time-box">
+              <div class="time-number" id="days">00</div>
+              <div class="time-label">Days</div>
+            </div>
+            <div class="time-box">
+              <div class="time-number" id="hours">00</div>
+              <div class="time-label">Hours</div>
+            </div>
+            <div class="time-box">
+              <div class="time-number" id="minutes">00</div>
+              <div class="time-label">Minutes</div>
+            </div>
+            <div class="time-box">
+              <div class="time-number" id="seconds">00</div>
+              <div class="time-label">Seconds</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="event-details-card fade-up">
+          <h3
+            style="font-size: 2rem; font-family: &quot;Playfair Display&quot;"
+          >
+            Ceremony & Reception
+          </h3>
+          <div class="details-flex">
+            <div class="detail-item">
+              <i class="fas fa-calendar-alt"></i>
+              <p>August 20, 2025</p>
+            </div>
+            <div class="detail-item">
+              <i class="fas fa-clock"></i>
+              <p>9:00 AM - 3:00 PM</p>
+            </div>
+            <div class="detail-item">
+              <i class="fas fa-location-dot"></i>
+              <p>Seaside Hotel, NY</p>
+            </div>
+          </div>
+          <p style="max-width: 600px; margin: 20px auto 0; color: #cbb98a">
+            Dress code: Black tie optional · Summer elegance awaits
+          </p>
+        </div>
+
+        <footer>
+          <p>© 2025 Kate & Drew — دعوة زفاف رقمية فاخرة</p>
+          <p style="margin-top: 8px">#ForeverKateAndDrew</p>
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      // عند الضغط على الظرف: إخفاء الظرف وإظهار الدعوة مع تأثيرات
+      const overlay = document.getElementById("envelopeOverlay");
+      const invitationDiv = document.getElementById("invitationContent");
+
+      overlay.addEventListener("click", () => {
+        overlay.classList.add("hide");
+        invitationDiv.classList.add("visible");
+        startCountdown();
+        const fadeElements = document.querySelectorAll(".fade-up");
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15, rootMargin: "0px 0px -30px 0px" }
+        );
+        fadeElements.forEach((el) => observer.observe(el));
+      });
+
+      // العداد التنازلي: التاريخ = بكرا الساعة 9:00 صباحًا
+      function startCountdown() {
+        const targetDate = new Date();
+        targetDate.setDate(targetDate.getDate() + 1);
+        targetDate.setHours(9, 0, 0, 0);
+
+        function updateTimer() {
+          const now = new Date();
+          const diff = targetDate - now;
+          if (diff <= 0) {
+            document.getElementById("days").innerText = "00";
+            document.getElementById("hours").innerText = "00";
+            document.getElementById("minutes").innerText = "00";
+            document.getElementById("seconds").innerText = "00";
+            return;
+          }
+          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((diff % 86400000) / 3600000);
+          const minutes = Math.floor((diff % 3600000) / 60000);
+          const seconds = Math.floor((diff % 60000) / 1000);
+
+          document.getElementById("days").innerText =
+            days < 10 ? "0" + days : days;
+          document.getElementById("hours").innerText =
+            hours < 10 ? "0" + hours : hours;
+          document.getElementById("minutes").innerText =
+            minutes < 10 ? "0" + minutes : minutes;
+          document.getElementById("seconds").innerText =
+            seconds < 10 ? "0" + seconds : seconds;
+        }
+        updateTimer();
+        setInterval(updateTimer, 1000);
+      }
+
+      window.addEventListener("load", () => {
+        invitationDiv.classList.remove("visible");
+        overlay.classList.remove("hide");
+        document.body.style.overflow = "auto";
+      });
+    </script>
+  </body>
+</html>
